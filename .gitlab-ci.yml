@@ -9,12 +9,13 @@ cache:
 
 # Job pour construire le site
 pages:
+  stage: deploy
   script:
     - npm ci                  # Installer toutes les dépendances
-    - npx vite build           # Build le site avec Vite
-    - mv dist public           # Déplacer dist vers public pour GitLab Pages
+    - npm run build           # Build le site avec Vite
+    - cp -r dist/ public/     # Copier le contenu de dist vers public
   artifacts:
     paths:
       - public
   only:
-    - main
+    - master   # ou main selon ta branche par défaut
