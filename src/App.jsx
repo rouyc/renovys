@@ -1,17 +1,22 @@
 import React from "react";
-import { Routes, Route } from "react-router-dom";
-import AgencyLanding from "./pages/AgencyLanding";
-import MentionsLegales from "./pages/MentionsLegales";
-import PolitiqueConfidentialite from "./pages/PolitiqueConfidentialite";
-import RGPD from "./pages/RGPD";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import AgencyLanding from "./pages/AgencyLanding.jsx";
+import MentionsLegales from "./pages/MentionsLegales.jsx";
+import PolitiqueConfidentialite from "./pages/PolitiqueConfidentialite.jsx";
+import RGPD from "./pages/RGPD.jsx";
 
-export default function App() {
+function App() {
   return (
-    <Routes>
-      <Route path="/" element={<AgencyLanding />} />
-      <Route path="/MentionsLegales" element={<MentionsLegales />} />
-      <Route path="/PolitiqueConfidentialite" element={<PolitiqueConfidentialite />} />
-      <Route path="/RGPD" element={<RGPD />} />
-    </Routes>
-  );
+    <Router basename="/renovys"> 
+      {/* basename IMPORTANT pour GitLab Pages */}
+      <Routes>
+        <Route path="/" element={<AgencyLanding />} />
+        <Route path="/MentionsLegales" element={<MentionsLegales />} />
+        <Route path="/PolitiqueConfidentialite" element={<PolitiqueConfidentialite />} />
+        <Route path="/RGPD" element={<RGPD />} />
+      </Routes>
+    </Router>
+  )
 }
+
+export default App
