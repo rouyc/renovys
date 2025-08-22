@@ -1,7 +1,7 @@
-# Utilise l'image officielle Node
+# Utilise l'image Node officielle
 image: node:22
 
-# Cache pour accélérer les builds
+# Cache node_modules pour accélérer les builds
 cache:
   key: ${CI_COMMIT_REF_SLUG}
   paths:
@@ -11,26 +11,26 @@ stages:
   - build
   - deploy
 
-# Job pour construire le site
+# Étape de build
 build:
   stage: build
   script:
-    - npm ci            # Installer toutes les dépendances
-    - npx vite build    # Build avec Vite
+    - npm ci                # Installe les dépendances
+    - npx vite build        # Build le site
   artifacts:
     paths:
-      - dist            # GitLab Pages va utiliser le contenu de dist
+      - dist                # On garde le build pour le déploiement
     expire_in: 1 week
 
-# Job pour déployer sur GitLab Pages
+# Étape de déploiement sur GitLab Pages
 pages:
   stage: deploy
   dependencies:
     - build
   script:
-    - echo "Deploying Renovys site"
+    - mv dist public        # GitLab Pages nécessite un dossier 'public'
   artifacts:
     paths:
-      - dist
+      - public              # C’est ce que GitLab Pages va servir
   only:
-    - main
+    - main                  # Déployer uniquement depuis la branche 'main'
