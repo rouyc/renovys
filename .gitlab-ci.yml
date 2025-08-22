@@ -1,36 +1,16 @@
-# Utilise l'image Node officielle
 image: node:22
 
-# Cache node_modules pour accélérer les builds
 cache:
   key: ${CI_COMMIT_REF_SLUG}
   paths:
     - node_modules/
 
-stages:
-  - build
-  - deploy
-
-# Étape de build
-build:
-  stage: build
-  script:
-    - npm ci                # Installe les dépendances
-    - npx vite build        # Build le site
-  artifacts:
-    paths:
-      - dist                # On garde le build pour le déploiement
-    expire_in: 1 week
-
-# Étape de déploiement sur GitLab Pages
 pages:
-  stage: deploy
-  dependencies:
-    - build
   script:
-    - mv dist public        # GitLab Pages nécessite un dossier 'public'
+    - npm ci
+    - npx vite build
   artifacts:
     paths:
-      - public              # C’est ce que GitLab Pages va servir
+      - dist  # <-- Publie le dossier dist tel quel
   only:
-    - main                  # Déployer uniquement depuis la branche 'main'
+    - main
