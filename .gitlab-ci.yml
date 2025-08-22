@@ -1,3 +1,4 @@
+# Utilise l'image Node officielle
 image: node:22
 
 # Cache pour accélérer les builds
@@ -6,13 +7,15 @@ cache:
   paths:
     - node_modules/
 
+# Job principal pour construire et déployer le site
 pages:
+  stage: deploy
   script:
-    - npm ci                  # Installer toutes les dépendances
-    - npx vite build           # Build du site avec Vite
-    - mv dist public           # Renommer dist en public pour GitLab Pages
+    - npm ci                     # Installer toutes les dépendances
+    - npx vite build              # Build avec Vite
+    - mv dist public              # GitLab Pages sert le dossier 'public'
   artifacts:
     paths:
-      - public                 # GitLab Pages publie le contenu de ce dossier
+      - public                    # Artéfacts à publier
   only:
-    - main                     # Déployer uniquement depuis la branche main
+    - main                        # Déployer uniquement depuis la branche main
