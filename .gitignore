@@ -8,7 +8,8 @@ yarn-debug.log*
 yarn-error.log*
 
 # Build outputs
-dist/
+dist/assets/
+dist/index.html
 public/
 
 # Env files
