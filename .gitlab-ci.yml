@@ -1,21 +1,36 @@
-# Utilise l'image Node officielle
+# Utilise l'image officielle Node
 image: node:22
 
-# Définir le cache pour accélérer les builds
+# Cache pour accélérer les builds
 cache:
   key: ${CI_COMMIT_REF_SLUG}
   paths:
     - node_modules/
 
-# Job pour construire le site
-pages:
-  stage: deploy
+stages:
+  - build
+  - deploy
+
+build:
+  stage: build
   script:
-    - npm ci                  # Installer toutes les dépendances
-    - npm run build           # Build le site avec Vite
-    - cp -r dist/ public/     # Copier le contenu de dist vers public
+    - npm ci                  # Installer les dépendances
+    - npx vite build           # Build Vite en production
+    - mv dist public           # Renommer dist/ en public/ pour GitLab Pages
   artifacts:
     paths:
       - public
   only:
-    - master   # ou main selon ta branche par défaut
+    - main
+
+pages:
+  stage: deploy
+  dependencies:
+    - build
+  script:
+    - echo "Déploiement GitLab Pages"
+  artifacts:
+    paths:
+      - public
+  only:
+    - main
