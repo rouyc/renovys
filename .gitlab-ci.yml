@@ -1,11 +1,18 @@
-image: node:20
+# Utilise l'image Node officielle
+image: node:22
 
+# Définir le cache pour accélérer les builds
+cache:
+  key: ${CI_COMMIT_REF_SLUG}
+  paths:
+    - node_modules/
+
+# Job pour construire le site
 pages:
-  stage: deploy
   script:
-    - npm install
-    - npm run build
-    - mv dist public
+    - npm ci                  # Installer toutes les dépendances
+    - npx vite build           # Build le site avec Vite
+    - mv dist public           # Déplacer dist vers public pour GitLab Pages
   artifacts:
     paths:
       - public
