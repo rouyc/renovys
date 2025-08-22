@@ -12,6 +12,7 @@ import {
   Phone,
   MapPin,
 } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const services = [
   {
@@ -135,19 +136,6 @@ export default function AgencyLanding() {
             <Button size="lg" className="rounded-2xl">Commencer un projet <ArrowRight className="ml-2 w-4 h-4" /></Button>
             <Button size="lg" variant="secondary" className="rounded-2xl">Voir nos travaux</Button>
           </motion.div>
-          <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-6 text-xs text-slate-400">
-            {[
-              "+30 projets livrés",
-              "Score NPS 72",
-              "100% code auditable",
-              "Time‑to‑market x2",
-            ].map((k) => (
-              <div key={k} className="flex items-center gap-2">
-                <div className="w-1.5 h-1.5 rounded-full bg-slate-400" />
-                <span>{k}</span>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -250,9 +238,9 @@ export default function AgencyLanding() {
               <h2 className="text-3xl md:text-4xl font-semibold">Discutons de votre projet</h2>
               <p className="text-slate-300 mt-2">Décrivez vos besoins, nous revenons vers vous avec une proposition claire.</p>
               <div className="mt-6 space-y-2 text-sm text-slate-300">
-                <div className="flex items-center gap-2"><Mail className="w-4 h-4" /> contact@votresite.fr</div>
+                <div className="flex items-center gap-2"><Mail className="w-4 h-4" /> rouyclement@gmail.com</div>
                 <div className="flex items-center gap-2"><Phone className="w-4 h-4" /> +33 6 12 34 56 78</div>
-                <div className="flex items-center gap-2"><MapPin className="w-4 h-4" /> Paris, France</div>
+                <div className="flex items-center gap-2"><MapPin className="w-4 h-4" /> Montpellier, France</div>
               </div>
             </div>
             <form className="space-y-4">
@@ -278,9 +266,9 @@ export default function AgencyLanding() {
         <div className="max-w-6xl mx-auto px-4 text-sm text-slate-400 flex flex-col md:flex-row items-center justify-between gap-4">
           <div>© {new Date().getFullYear()} Renovys — Tous droits réservés.</div>
           <div className="flex items-center gap-4">
-            <a href="#" className="hover:opacity-80">Mentions légales</a>
-            <a href="#" className="hover:opacity-80">Politique de confidentialité</a>
-            <a href="#" className="hover:opacity-80">RGPD</a>
+            <Link to="/mentions-legales" className="hover:opacity-80">Mentions légales</Link>
+            <Link to="/politique-confidentialite" className="hover:opacity-80">Politique de confidentialité</Link>
+            <Link to="/rgpd" className="hover:opacity-80">RGPD</Link>
           </div>
         </div>
       </footer>

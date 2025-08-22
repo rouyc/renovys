@@ -1,4 +1,5 @@
 # Node modules
+node_modules
 node_modules/
 
 # Logs
@@ -21,3 +22,4 @@ Thumbs.db
 
 # VS Code
 .vscode/
+
