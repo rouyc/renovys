@@ -20,9 +20,10 @@ build:
 pages:
   stage: deploy
   script:
+    # Déplace le build dans 'public' pour GitLab Pages
     - mv dist public
   artifacts:
     paths:
       - public
   only:
-    - main 
+    - main
