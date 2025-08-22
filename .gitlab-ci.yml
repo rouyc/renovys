@@ -1,5 +1,6 @@
 image: node:22
 
+# Cache pour accélérer les builds
 cache:
   key: ${CI_COMMIT_REF_SLUG}
   paths:
@@ -7,10 +8,11 @@ cache:
 
 pages:
   script:
-    - npm ci
-    - npx vite build
+    - npm ci                  # Installer toutes les dépendances
+    - npx vite build           # Build du site avec Vite
+    - mv dist public           # Renommer dist en public pour GitLab Pages
   artifacts:
     paths:
-      - dist  # <-- Publie le dossier dist tel quel
+      - public                 # GitLab Pages publie le contenu de ce dossier
   only:
-    - main
+    - main                     # Déployer uniquement depuis la branche main
