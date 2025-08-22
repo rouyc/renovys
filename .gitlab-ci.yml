@@ -20,8 +20,8 @@ build:
 pages:
   stage: deploy
   script:
-    # Déplace le build dans 'public' pour GitLab Pages
-    - mv dist public
+    - rm -rf public       # ⚡ supprime le dossier public existant
+    - mv dist public      # renomme dist en public
   artifacts:
     paths:
       - public

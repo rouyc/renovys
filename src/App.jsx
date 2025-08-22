@@ -7,7 +7,7 @@ import RGPD from "./pages/RGPD.jsx";
 
 function App() {
   return (
-    <Router basename="/renovys"> 
+    <Router basename="/"> 
       {/* ⚡ basename obligatoire pour GitLab Pages */}
       <Routes>
         <Route path="/" element={<AgencyLanding />} />
