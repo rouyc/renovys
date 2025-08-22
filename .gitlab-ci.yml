@@ -11,26 +11,26 @@ stages:
   - build
   - deploy
 
+# Job pour construire le site
 build:
   stage: build
   script:
-    - npm ci                  # Installer les dépendances
-    - npx vite build           # Build Vite en production
-    - mv dist public           # Renommer dist/ en public/ pour GitLab Pages
+    - npm ci            # Installer toutes les dépendances
+    - npx vite build    # Build avec Vite
   artifacts:
     paths:
-      - public
-  only:
-    - main
+      - dist            # GitLab Pages va utiliser le contenu de dist
+    expire_in: 1 week
 
+# Job pour déployer sur GitLab Pages
 pages:
   stage: deploy
   dependencies:
     - build
   script:
-    - echo "Déploiement GitLab Pages"
+    - echo "Deploying Renovys site"
   artifacts:
     paths:
-      - public
+      - dist
   only:
     - main
